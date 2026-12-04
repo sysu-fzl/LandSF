@@ -1,0 +1,17 @@
+&nl_colm_history
+
+    ! ----- history -----
+
+    DEF_hist_vars%wliq_soisno              = .true.
+    DEF_hist_vars%DA_wliq_soisno_a         = .true.
+    DEF_hist_vars%DA_wliq_soisno_b         = .true.
+    DEF_hist_vars%DA_wliq_soisno_o_5cm     = .true.
+    DEF_hist_vars%DA_wliq_soisno_a_5cm     = .true.
+    DEF_hist_vars%DA_wliq_soisno_b_5cm     = .true.
+    DEF_hist_vars%DA_wliq_soisno_a_5cm_std = .true.
+    DEF_hist_vars%DA_wliq_soisno_b_5cm_std = .true.
+
+    DEF_hist_vars%DA_wliq_soisno_a_5cm_ens = .true.
+    DEF_hist_vars%DA_wliq_soisno_b_5cm_ens = .true.
+/
+

@@ -1,0 +1,100 @@
+phase: 'train' # 'train', 'sample', 'finetune'
+
+model:
+  # input data (if 2D) dimensions
+  2d: true
+  height_2d: 64
+  width_2d: 64
+  in_channel_2d: 2
+  out_channel_2d: 2
+
+  # input data (if 1D) dimensions
+  1d: false
+  in_channel_1d: 10
+
+  # time embedding parameters
+  embed_dim: 64
+  embed_method: 'Gaussian'  # 'Sinusoidal', 'Gaussian'
+
+  # denoise model architecture parameters (2D, Unet-like)
+  groups: 16
+  dropout: 0.1
+  channel_mults: [1, 2]
+  num_blocks: 1
+
+  # diffusion model parameters
+  timesteps: 1000
+  objective: 'pred_eps'  # 'pred_x0', 'pred_eps', 'pred_v', 'pred_score'
+  conditional: false
+
+train:
+  # random seed for reproducibility
+  seed: 42
+
+  # init
+  init_method: 'kaiming'
+
+  # train noise schedule
+  noise_schedule: {
+    'linear_start': 0.0001,
+    'linear_end': 0.02,
+    'schedule': 'linear'  # 'linear', 'cosine', 'quad', 'warmup10', 'warmup50'
+  }
+
+  # training parameters
+  optimizer: 'AdamW'  # 'Adam', 'AdamW'
+  lr: 0.001
+  finetune_lr: 0.0005
+  lr_schedule: 'MultiStepLR'  # 'MultiStepLR', 'CosineAnnealingLR'
+  grad_clip: 1.0
+  epochs: 100
+  finetune_epochs: 100
+  batch_size: 5
+  num_data_workers: 0  # 0: load data on main process
+  save_epoch_freq: 500
+
+sample:
+  # sample noise schedule
+  noise_schedule: {
+      'linear_start': 0.0001,
+      'linear_end': 0.02,
+      'schedule': 'linear'  # 'linear', 'cosine', 'quad', 'warmup10', 'warmup50'
+    }
+
+  # sampling solver
+  solver: 'ddim'  # 'ddpm', 'ddim'
+
+  # DDIM sampling parameters
+  ddim: {
+    # 'ddim_sample_steps': [10, 10, 10, 10, 10, 10, 10, 10, 10, 10],  # can be int "100", or list "[100, 200, 400]"
+    'ddim_sample_steps': 100,  # can be int "100", or list "[100, 200, 400]"
+    'ddim_eta': 1.0  # [0,1], 0 corresponds to deterministic sampling
+  }
+
+  inverse_method: 'p(x|y):mmps'
+  x_t_init: 'sdedit'
+
+  # SDEdit sampling parameters
+  sdedit: {
+    'sdedit_start_t': 500,
+  }
+
+  # DPS sampling parameters
+  dps: {
+    'gamma': 5000.0,
+    'zeta': 1.0,  # scheme C only: likelihood weight, score = score_prior + zeta * score_like
+    'score_start_t': 500,
+    'scheme': 'C',  # 'A': adj_ratio (score_prior_norm / score_like_norm), 'B': gamma / ||y_pred - y_obs||, 'C': BaoFen
+  }
+
+  # MMPS sampling parameters
+  mmps: {
+    'maxiter': 5,
+    'score_start_t': 500,
+    'gamma': 1.0,
+    'scheme': 'A',   # 'A': GMRES + JVP (nonlinear ops), 'B': GMRES direct (linear ops), 'C': variance-inflated DPS
+    'solver': 'gmres',   # 'gmres' (default), 'cg'
+  }
+
+path:
+  path_ckp: './checkpoints'

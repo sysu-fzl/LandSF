@@ -1,0 +1,44 @@
+==2003707==WARNING: MemorySanitizer: use-of-uninitialized-value
+==2003709==WARNING: MemorySanitizer: use-of-uninitialized-value
+==2003708==WARNING: MemorySanitizer: use-of-uninitialized-value
+==2003710==WARNING: MemorySanitizer: use-of-uninitialized-value
+    #0 0x0000004197d2 in _GLOBAL__sub_I_fast_mem_ops.c fast_mem_ops.c
+    #1 0x7ac10be2a303 in call_init csu/../csu/libc-start.c:145:3
+    #2 0x7ac10be2a303 in __libc_start_main csu/../csu/libc-start.c:347:5
+    #3 0x000000419844 in _start (/home/fanzl/CoLM202X/CoLM202X/run/mksrfdata.x+0x419844) (BuildId: 104eadeca29ba65223e19dd59f5e4e7334454339)
+
+  Uninitialized value was created by an allocation of 'a.i.i' in the stack frame
+    #0 0x000000418c41 in _GLOBAL__sub_I_fast_mem_ops.c fast_mem_ops.c
+
+SUMMARY: MemorySanitizer: use-of-uninitialized-value fast_mem_ops.c in _GLOBAL__sub_I_fast_mem_ops.c
+Exiting
+    #0 0x0000004197d2 in _GLOBAL__sub_I_fast_mem_ops.c fast_mem_ops.c
+    #1 0x7deb3be2a303 in call_init csu/../csu/libc-start.c:145:3
+    #2 0x7deb3be2a303 in __libc_start_main csu/../csu/libc-start.c:347:5
+    #3 0x000000419844 in _start (/home/fanzl/CoLM202X/CoLM202X/run/mksrfdata.x+0x419844) (BuildId: 104eadeca29ba65223e19dd59f5e4e7334454339)
+
+  Uninitialized value was created by an allocation of 'a.i.i' in the stack frame
+    #0 0x000000418c41 in _GLOBAL__sub_I_fast_mem_ops.c fast_mem_ops.c
+
+SUMMARY: MemorySanitizer: use-of-uninitialized-value fast_mem_ops.c in _GLOBAL__sub_I_fast_mem_ops.c
+Exiting
+    #0 0x0000004197d2 in _GLOBAL__sub_I_fast_mem_ops.c fast_mem_ops.c
+    #1 0x7d181602a303 in call_init csu/../csu/libc-start.c:145:3
+    #2 0x7d181602a303 in __libc_start_main csu/../csu/libc-start.c:347:5
+    #3 0x000000419844 in _start (/home/fanzl/CoLM202X/CoLM202X/run/mksrfdata.x+0x419844) (BuildId: 104eadeca29ba65223e19dd59f5e4e7334454339)
+
+  Uninitialized value was created by an allocation of 'a.i.i' in the stack frame
+    #0 0x000000418c41 in _GLOBAL__sub_I_fast_mem_ops.c fast_mem_ops.c
+
+SUMMARY: MemorySanitizer: use-of-uninitialized-value fast_mem_ops.c in _GLOBAL__sub_I_fast_mem_ops.c
+Exiting
+    #0 0x0000004197d2 in _GLOBAL__sub_I_fast_mem_ops.c fast_mem_ops.c
+    #1 0x7f19de22a303 in call_init csu/../csu/libc-start.c:145:3
+    #2 0x7f19de22a303 in __libc_start_main csu/../csu/libc-start.c:347:5
+    #3 0x000000419844 in _start (/home/fanzl/CoLM202X/CoLM202X/run/mksrfdata.x+0x419844) (BuildId: 104eadeca29ba65223e19dd59f5e4e7334454339)
+
+  Uninitialized value was created by an allocation of 'a.i.i' in the stack frame
+    #0 0x000000418c41 in _GLOBAL__sub_I_fast_mem_ops.c fast_mem_ops.c
+
+SUMMARY: MemorySanitizer: use-of-uninitialized-value fast_mem_ops.c in _GLOBAL__sub_I_fast_mem_ops.c
+Exiting
